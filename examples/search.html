@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>php-lunrjs example: search in the browser</title>
+  <!-- The index was built in PHP by examples/build-index.php; lunr.js only loads and searches it. -->
+  <script src="https://unpkg.com/lunr@2.3.9/lunr.min.js"></script>
+</head>
+<body>
+  <input id="q" type="search" placeholder="Search posts" autofocus>
+  <ul id="results"></ul>
+  <script>
+    Promise.all([fetch("search-index.json"), fetch("search-docs.json")])
+      .then((responses) => Promise.all(responses.map((r) => r.json())))
+      .then(([serialized, docs]) => {
+        const index = lunr.Index.load(serialized);
+        const list = document.getElementById("results");
+        document.getElementById("q").addEventListener("input", (event) => {
+          list.innerHTML = "";
+          let results = [];
+          try { results = index.search(event.target.value); } catch (e) { return; }
+          for (const result of results.slice(0, 10)) {
+            const doc = docs[result.ref];
+            const item = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = doc.url;
+            link.textContent = doc.title;
+            item.appendChild(link);
+            list.appendChild(item);
+          }
+        });
+      });
+  </script>
+</body>
+</html>
