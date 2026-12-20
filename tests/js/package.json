@@ -1,0 +1,9 @@
+{
+  "name": "php-lunrjs-js-compat",
+  "private": true,
+  "type": "module",
+  "description": "Runs lunr.js 2.3.9 for the PHP library's compatibility tests.",
+  "dependencies": {
+    "lunr": "2.3.9"
+  }
+}
